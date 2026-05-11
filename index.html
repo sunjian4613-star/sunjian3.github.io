@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heartopia Wiki & Guide — Codes, Fish, Recipes 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest:    #2d4a3e;
+    --forest-mid:#3d6455;
+    --sage:      #7aaa8a;
+    --sage-light:#b8d8c4;
+    --cream:     #f7f2e8;
+    --parchment: #ede6d6;
+    --amber:     #d4843a;
+    --amber-light:#f0b87a;
+    --rust:      #b85a3a;
+    --stone:     #8a7a6a;
+    --text:      #1e2d28;
+    --text-soft: #5a6a60;
+    --card:      rgba(247,242,232,0.85);
+    --card-border: rgba(122,170,138,0.25);
+    --shadow:    0 4px 28px rgba(45,74,62,0.10);
+    --radius:    16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Subtle grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 200px;
+    pointer-events: none; z-index: 0;
+    opacity: 0.6;
+  }
+
+  /* Background blobs — earthy tones */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -80px; right: -80px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle at 60% 40%, rgba(122,170,138,0.18) 0%, transparent 65%);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px;
+    background: rgba(247,242,232,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(122,170,138,0.3);
+    box-shadow: 0 2px 16px rgba(45,74,62,0.06);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--forest);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+    letter-spacing: -0.01em;
+  }
+  .logo-leaf {
+    width: 32px; height: 32px;
+    background: var(--forest);
+    border-radius: 50% 50% 50% 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .logo em { font-style: italic; color: var(--amber); }
+
+  nav { display: flex; gap: 4px; }
+  nav a {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.83rem;
+    padding: 7px 16px;
+    border-radius: 8px;
+    color: var(--text-soft);
+    transition: all 0.18s;
+    letter-spacing: 0.01em;
+  }
+  nav a:hover { background: rgba(122,170,138,0.15); color: var(--forest); }
+  nav a.active { background: var(--forest); color: #fff; }
+
+  .nav-mobile { display: none; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; z-index: 1;
+    padding: 80px 32px 70px;
+    background: linear-gradient(165deg, #e8f0ec 0%, var(--cream) 45%, #f0ebe0 100%);
+    border-bottom: 1px solid rgba(122,170,138,0.2);
+    overflow: hidden;
+  }
+
+  /* Decorative circle behind text */
+  .hero-deco {
+    position: absolute;
+    left: -120px; top: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(122,170,138,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-deco2 {
+    position: absolute;
+    right: 5%; bottom: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,132,58,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative; z-index: 1;
+    max-width: 700px; margin: 0 auto; text-align: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--forest);
+    color: var(--sage-light);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 5px 16px;
+    border-radius: 6px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .hero-eyebrow span { opacity: 0.7; }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 900;
+    color: var(--forest);
+    line-height: 1.1;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--amber);
+  }
+  .hero-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--sage);
+    margin-bottom: 20px;
+  }
+  .hero p {
+    font-size: 1rem;
+    color: var(--text-soft);
+    line-height: 1.75;
+    max-width: 500px;
+    margin: 0 auto 36px;
+  }
+
+  /* Search bar */
+  .search-wrap {
+    display: flex; align-items: center;
+    max-width: 500px; margin: 0 auto;
+    background: #fff;
+    border: 1.5px solid rgba(122,170,138,0.4);
+    border-radius: 12px;
+    padding: 6px 6px 6px 18px;
+    box-shadow: 0 4px 24px rgba(45,74,62,0.1);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .search-wrap:focus-within {
+    border-color: var(--sage);
+    box-shadow: 0 4px 32px rgba(45,74,62,0.15);
+  }
+  .search-wrap input {
+    flex: 1; border: none; outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; color: var(--text);
+    background: transparent;
+  }
+  .search-wrap input::placeholder { color: #a0a89a; }
+  .search-wrap button {
+    background: var(--forest);
+    color: #fff;
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 10px 22px;
+    border-radius: 8px;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .search-wrap button:hover { background: var(--forest-mid); transform: scale(1.02); }
+
+  .hero-chips {
+    margin-top: 28px;
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;
+  }
+  .chip {
+    background: rgba(255,255,255,0.7);
+    border: 1.5px solid rgba(122,170,138,0.3);
+    border-radius: 8px;
+    padding: 7px 16px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--forest);
+    cursor: pointer;
+    transition: all 0.18s;
+    backdrop-filter: blur(4px);
+  }
+  .chip:hover {
+    background: var(--forest);
+    color: var(--sage-light);
+    border-color: var(--forest);
+    transform: translateY(-2px);
+  }
+
+  /* ── MAIN ── */
+  main {
+    position: relative; z-index: 1;
+    max-width: 1100px; margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--forest);
+    margin: 52px 0 20px;
+    display: flex; align-items: center; gap: 14px;
+    letter-spacing: -0.01em;
+  }
+  .section-title::before {
+    content: '';
+    width: 4px; height: 24px;
+    background: linear-gradient(to bottom, var(--amber), var(--sage));
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(122,170,138,0.35) 0%, transparent 100%);
+  }
+
+  /* ── CODES ── */
+  .codes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 14px;
+  }
+  .code-card {
+    background: var(--card);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .code-card:hover { transform: translateY(-4px); box-shadow: 0 10px 36px rgba(45,74,62,0.14); }
+  .code-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .code-tag {
+    font-size: 0.65rem; font-weight: 700;
+    padding: 3px 10px; border-radius: 5px;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .tag-active { background: #d6f0de; color: #1e6632; }
+  .tag-new { background: #fdecd8; color: #a04a18; }
+
+  .code-str {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem; font-weight: 500;
+    color: var(--forest);
+    background: rgba(45,74,62,0.07);
+    padding: 8px 14px;
+    border-radius: 8px;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+    border-left: 3px solid var(--sage);
+  }
+  .code-reward {
+    font-size: 0.82rem;
+    color: var(--text-soft);
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+  .copy-btn {
+    width: 100%; padding: 10px;
+    background: var(--forest);
+    color: #fff; border: none; cursor: pointer;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700; font-size: 0.85rem;
+    transition: background 0.2s, transform 0.1s;
+    letter-spacing: 0.01em;
+  }
+  .copy-btn:hover { background: var(--forest-mid); transform: scale(1.01); }
+  .copy-btn.copied { background: #2a7a48; }
+
+  .codes-note {
+    margin-top: 12px;
+    font-size: 0.78rem;
+    color: var(--text-soft);
+    background: rgba(122,170,138,0.1);
+    border-left: 3px solid var(--sage);
+    padding: 8px 14px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* ── HOBBIES ── */
+  .hobby-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+  }
+  .hobby-card {
+    background: var(--card);
+    border: 1.5px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 22px 14px 18px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    text-decoration: none; color: var(--text);
+  }
+  .hobby-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 36px rgba(45,74,62,0.15);
+    border-color: var(--sage);
+  }
+  .hobby-icon { font-size: 2.2rem; display: block; margin-bottom: 10px; }
+  .hobby-name { font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; color: var(--forest); }
+  .hobby-desc { font-size: 0.72rem; color: var(--text-soft); line-height: 1.4; }
+
+  /* ── TABLES ── */
+  .table-wrap {
+    background: var(--card);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid var(--card-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .table-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 20px;
+    background: rgba(45,74,62,0.05);
+    border-bottom: 1px solid rgba(122,170,138,0.2);
+  }
+  .table-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 1rem;
+    color: var(--forest);
+  }
+  .table-search {
+    border: 1.5px solid rgba(122,170,138,0.35);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.83rem; outline: none;
+    background: rgba(255,255,255,0.8);
+    color: var(--text);
+    transition: border-color 0.2s;
+    width: 180px;
+  }
+  .table-search:focus { border-color: var(--sage); }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    background: rgba(45,74,62,0.05);
+    padding: 10px 16px;
+    text-align: left;
+    font-size: 0.72rem; font-weight: 700;
+    color: var(--text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    border-bottom: 1px solid rgba(122,170,138,0.15);
+  }
+  td {
+    padding: 12px 16px;
+    font-size: 0.87rem;
+    border-top: 1px solid rgba(122,170,138,0.1);
+  }
+  tr:hover td { background: rgba(122,170,138,0.05); }
+
+  .rarity {
+    display: inline-block;
+    font-size: 0.68rem; font-weight: 700;
+    padding: 2px 9px; border-radius: 5px;
+    letter-spacing: 0.04em;
+  }
+  .r-common  { background: #ebebeb; color: #555; }
+  .r-rare    { background: #dbeeff; color: #1a5fa0; }
+  .r-epic    { background: #ecdff5; color: #6a3090; }
+  .r-legend  { background: #fef3d0; color: #8a5a00; }
+
+  /* ── BEGINNER TIPS ── */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 14px;
+  }
+  .tip-card {
+    background: var(--card);
+    border: 1.5px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    display: flex; gap: 16px;
+    transition: transform 0.2s;
+  }
+  .tip-card:hover { transform: translateY(-3px); }
+  .tip-num {
+    width: 38px; height: 38px; min-width: 38px;
+    background: var(--forest);
+    color: var(--sage-light);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 1rem;
+  }
+  .tip-card h4 {
+    font-weight: 700; font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: var(--forest);
+    line-height: 1.3;
+  }
+  .tip-card p {
+    font-size: 0.81rem;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 32px 24px 28px;
+    border-top: 1px solid rgba(122,170,138,0.2);
+    font-size: 0.8rem;
+    color: var(--text-soft);
+  }
+  footer strong { color: var(--forest); }
+  footer a { color: var(--amber); text-decoration: none; font-weight: 600; }
+  .footer-divider {
+    width: 48px; height: 2px;
+    background: linear-gradient(90deg, var(--sage), var(--amber));
+    border-radius: 2px;
+    margin: 12px auto;
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: var(--forest);
+    color: var(--sage-light);
+    padding: 11px 28px;
+    border-radius: 10px;
+    font-weight: 600; font-size: 0.88rem;
+    z-index: 1000;
+    transition: transform 0.28s cubic-bezier(.22,.61,.36,1), opacity 0.28s;
+    opacity: 0;
+    box-shadow: 0 4px 20px rgba(45,74,62,0.3);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 700px) {
+    nav { display: none; }
+    header { padding: 0 16px; }
+    .hero { padding: 52px 20px 48px; }
+    .nav-mobile {
+      display: flex;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(247,242,232,0.96);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(122,170,138,0.25);
+      z-index: 100;
+      justify-content: space-around;
+      padding: 8px 0 env(safe-area-inset-bottom, 8px);
+    }
+    .nav-mobile a {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      text-decoration: none;
+      font-size: 0.62rem; font-weight: 700;
+      color: var(--text-soft); padding: 5px 8px;
+      letter-spacing: 0.02em;
+    }
+    .nav-mobile a span { font-size: 1.3rem; }
+    .nav-mobile a.active { color: var(--forest); }
+    main { padding-bottom: 85px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">
+    <div class="logo-leaf">🌿</div>
+    Heartopia <em>Wiki</em>
+  </a>
+  <nav>
+    <a href="#codes" class="active">Gift Codes</a>
+    <a href="#hobbies">Hobbies</a>
+    <a href="#fish">Fishing</a>
+    <a href="#recipes">Recipes</a>
+    <a href="#tips">Beginner Tips</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-deco"></div>
+  <div class="hero-deco2"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">✦ <span>Fan-Made · Unofficial ·</span> Updated 2026</div>
+    <h1>Your Complete<br><em>Heartopia</em> Guide</h1>
+    <p class="hero-sub">Codes, fishing spots, recipes & more</p>
+    <p>Everything you need to thrive in Heartopia — fish locations, cooking recipes, active gift codes, and beginner tips all in one place.</p>
+    <div class="search-wrap">
+      <input type="text" id="globalSearch" placeholder="Search fish, recipes, NPCs…">
+      <button onclick="doSearch()">Search</button>
+    </div>
+    <div class="hero-chips">
+      <div class="chip" onclick="jumpTo('#codes')">🎁 Active Codes</div>
+      <div class="chip" onclick="jumpTo('#fish')">🎣 94 Fish Locations</div>
+      <div class="chip" onclick="jumpTo('#recipes')">🍳 98 Recipes</div>
+      <div class="chip" onclick="jumpTo('#tips')">📖 Beginner Guide</div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+  <!-- CODES -->
+  <div class="section-title" id="codes">🎁 Active Gift Codes</div>
+  <div class="codes-grid">
+    <div class="code-card">
+      <div class="code-top">
+        <span class="code-tag tag-new">🔥 NEW</span>
+        <span style="font-size:0.72rem;color:var(--text-soft)">May 2026</span>
+      </div>
+      <code class="code-str">z4p6n8r2NEW</code>
+      <div class="code-reward">🪵 Quality Timber ×10 &nbsp;·&nbsp; 🥗 Chef's Salad ×2<br>🌿 Branches ×20</div>
+      <button class="copy-btn" onclick="copyCode(this, 'z4p6n8r2NEW')">Copy Code</button>
+    </div>
+    <div class="code-card">
+      <div class="code-top">
+        <span class="code-tag tag-active">✓ Active</span>
+      </div>
+      <code class="code-str">letsbuild</code>
+      <div class="code-reward">⭐ Wishing Star ×15 &nbsp;·&nbsp; 💰 Gold ×5,000<br>🌱 Fertilizer ×10</div>
+      <button class="copy-btn" onclick="copyCode(this, 'letsbuild')">Copy Code</button>
+    </div>
+    <div class="code-card">
+      <div class="code-top">
+        <span class="code-tag tag-active">✓ Active</span>
+      </div>
+      <code class="code-str">letsdressup</code>
+      <div class="code-reward">⭐ Wishing Star ×5 &nbsp;·&nbsp; 💰 Gold ×5,000<br>💧 Growth Booster ×10</div>
+      <button class="copy-btn" onclick="copyCode(this, 'letsdressup')">Copy Code</button>
+    </div>
+    <div class="code-card">
+      <div class="code-top">
+        <span class="code-tag tag-active">✓ Active</span>
+      </div>
+      <code class="code-str">mylittlepony</code>
+      <div class="code-reward">🌙 Moonlight Crystals ×100</div>
+      <button class="copy-btn" onclick="copyCode(this, 'mylittlepony')">Copy Code</button>
+    </div>
+  </div>
+  <div class="codes-note">
+    💡 <strong>How to redeem:</strong> Main screen → Settings (gear icon) → Gift Code → Enter & confirm
+  </div>
+
+  <!-- HOBBIES -->
+  <div class="section-title" id="hobbies">🌟 All 7 Hobbies</div>
+  <div class="hobby-grid">
+    <div class="hobby-card" onclick="jumpTo('#fish')">
+      <span class="hobby-icon">🎣</span>
+      <div class="hobby-name">Fishing</div>
+      <div class="hobby-desc">94 fish · locations · timing</div>
+    </div>
+    <div class="hobby-card">
+      <span class="hobby-icon">🌱</span>
+      <div class="hobby-name">Gardening</div>
+      <div class="hobby-desc">Seeds · growth · best profit</div>
+    </div>
+    <div class="hobby-card" onclick="jumpTo('#recipes')">
+      <span class="hobby-icon">🍳</span>
+      <div class="hobby-name">Cooking</div>
+      <div class="hobby-desc">98 recipes · star ratings</div>
+    </div>
+    <div class="hobby-card">
+      <span class="hobby-icon">🦋</span>
+      <div class="hobby-name">Bug Catching</div>
+      <div class="hobby-desc">Collection · spots · hours</div>
+    </div>
+    <div class="hobby-card">
+      <span class="hobby-icon">🐦</span>
+      <div class="hobby-name">Birdwatching</div>
+      <div class="hobby-desc">68 birds · photo tips</div>
+    </div>
+    <div class="hobby-card">
+      <span class="hobby-icon">🐱</span>
+      <div class="hobby-name">Cat Caring</div>
+      <div class="hobby-desc">Adopt · food · affection</div>
+    </div>
+    <div class="hobby-card">
+      <span class="hobby-icon">🐶</span>
+      <div class="hobby-name">Dog Caring</div>
+      <div class="hobby-desc">Adopt · food · affection</div>
+    </div>
+  </div>
+
+  <!-- FISH TABLE -->
+  <div class="section-title" id="fish">🎣 Fish Database</div>
+  <div class="table-wrap">
+    <div class="table-header">
+      <h3>🐟 Quick Fish Reference</h3>
+      <input class="table-search" type="text" placeholder="Search fish…" oninput="filterTable(this, 'fish-table')">
+    </div>
+    <div style="overflow-x:auto">
+    <table id="fish-table">
+      <thead>
+        <tr>
+          <th>Fish</th>
+          <th>Location</th>
+          <th>Time</th>
+          <th>Rarity</th>
+          <th>Sell Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>🐟 Common Carp</td><td>Town River</td><td>All day</td><td><span class="rarity r-common">Common</span></td><td>💰 80g</td></tr>
+        <tr><td>🐠 Striped Bass</td><td>Bay Dock</td><td>06:00–18:00</td><td><span class="rarity r-common">Common</span></td><td>💰 150g</td></tr>
+        <tr><td>🐡 Pufferfish</td><td>Bay Dock</td><td>All day</td><td><span class="rarity r-rare">Rare</span></td><td>💰 320g</td></tr>
+        <tr><td>🦈 Baby Shark</td><td>Deep Sea</td><td>18:00–06:00</td><td><span class="rarity r-epic">Epic</span></td><td>💰 780g</td></tr>
+        <tr><td>🌟 Golden Arowana</td><td>Mystic Lake</td><td>Rainy days only</td><td><span class="rarity r-legend">Legendary</span></td><td>💰 2,400g</td></tr>
+        <tr><td>🐙 Octopus</td><td>Bay Dock</td><td>18:00–06:00</td><td><span class="rarity r-rare">Rare</span></td><td>💰 480g</td></tr>
+        <tr><td>🦐 Giant Shrimp</td><td>Town River</td><td>05:00–10:00</td><td><span class="rarity r-common">Common</span></td><td>💰 110g</td></tr>
+        <tr><td>🐋 Mini Whale</td><td>Deep Sea</td><td>00:00–04:00</td><td><span class="rarity r-legend">Legendary</span></td><td>💰 3,600g</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- RECIPES TABLE -->
+  <div class="section-title" id="recipes">🍳 Recipe Database</div>
+  <div class="table-wrap">
+    <div class="table-header">
+      <h3>🥘 Quick Recipe Reference</h3>
+      <input class="table-search" type="text" placeholder="Search recipes…" oninput="filterTable(this, 'recipe-table')">
+    </div>
+    <div style="overflow-x:auto">
+    <table id="recipe-table">
+      <thead>
+        <tr>
+          <th>Dish</th>
+          <th>Main Ingredients</th>
+          <th>Level</th>
+          <th>Stars</th>
+          <th>Sell Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>🥗 Garden Salad</td><td>Lettuce + Carrot</td><td>Lv.1</td><td>⭐</td><td>💰 90g</td></tr>
+        <tr><td>🍲 Tomato Bisque</td><td>Tomato ×3</td><td>Lv.1</td><td>⭐⭐</td><td>💰 160g</td></tr>
+        <tr><td>🐟 Pan-Seared Bass</td><td>Striped Bass + Lemon</td><td>Lv.3</td><td>⭐⭐⭐</td><td>💰 420g</td></tr>
+        <tr><td>🎂 Strawberry Cake</td><td>Strawberry + Flour + Egg</td><td>Lv.4</td><td>⭐⭐⭐</td><td>💰 580g</td></tr>
+        <tr><td>🍣 Premium Sushi</td><td>Golden Arowana + Rice</td><td>Lv.7</td><td>⭐⭐⭐⭐</td><td>💰 1,200g</td></tr>
+        <tr><td>🦞 Lobster Feast</td><td>Lobster + Butter + Herbs</td><td>Lv.8</td><td>⭐⭐⭐⭐</td><td>💰 1,800g</td></tr>
+        <tr><td>🕯️ Candlelight Dinner</td><td>Various premium ingredients</td><td>Lv.10</td><td>⭐⭐⭐⭐⭐</td><td>💰 5,000g</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- BEGINNER TIPS -->
+  <div class="section-title" id="tips">📖 Beginner Tips — Top 6</div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-num">1</div>
+      <div>
+        <h4>Unlock Gardening → Fishing → Cooking first</h4>
+        <p>These three form the best gold loop: grow ingredients, catch rare fish, cook dishes to sell. It snowballs fast once you get going.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">2</div>
+      <div>
+        <h4>Always clear your daily & weekly tasks</h4>
+        <p>Contribution Badges are your main progression currency — they unlock furniture, outfits, and blueprints. Dailies reset every midnight.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">3</div>
+      <div>
+        <h4>Gift NPCs every single day</h4>
+        <p>Bob (furniture) and Massimo (cooking mentor) unlock exclusive recipes and blueprints as their friendship levels up. Don't skip their daily gifts.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">4</div>
+      <div>
+        <h4>Build with friends — it's way faster</h4>
+        <p>Co-op building splits resource costs. After reaching Level 5 you can host parties for group rewards. Red-roof houses are open to visitors.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">5</div>
+      <div>
+        <h4>Bug Catching fills your encyclopedia quickly</h4>
+        <p>It's the most overlooked hobby but every new catch gives solid rewards. Great for padding your encyclopedia completion early on.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">6</div>
+      <div>
+        <h4>Save Birdwatching for mid-game</h4>
+        <p>Photography requires patience and a leveled-up camera. Focus on the money-making hobbies first, then tackle all 68 bird species later.</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- MOBILE NAV -->
+<nav class="nav-mobile">
+  <a href="#codes" class="active"><span>🎁</span>Codes</a>
+  <a href="#hobbies"><span>🌟</span>Hobbies</a>
+  <a href="#fish"><span>🎣</span>Fishing</a>
+  <a href="#recipes"><span>🍳</span>Recipes</a>
+  <a href="#tips"><span>📖</span>Tips</a>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<footer>
+  <div class="footer-divider"></div>
+  <strong>🌿 Heartopia Wiki</strong> · Fan-made · Unofficial · Not affiliated with XD Games
+  <br style="margin-bottom:6px">
+  <span>Found an error or have new data? Drop a comment below 💬 &nbsp;·&nbsp; <a href="#">Submit a correction</a></span>
+</footer>
+
+<script>
+  function copyCode(btn, code) {
+    navigator.clipboard.writeText(code).then(() => {
+      btn.textContent = '✓ Copied!';
+      btn.classList.add('copied');
+      showToast(`"${code}" copied to clipboard!`);
+      setTimeout(() => {
+        btn.textContent = 'Copy Code';
+        btn.classList.remove('copied');
+      }, 2500);
+    });
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function filterTable(input, tableId) {
+    const val = input.value.toLowerCase();
+    document.getElementById(tableId).querySelectorAll('tbody tr').forEach(row => {
+      row.style.display = row.textContent.toLowerCase().includes(val) ? '' : 'none';
+    });
+  }
+
+  function doSearch() {
+    const v = document.getElementById('globalSearch').value.trim();
+    if (!v) return;
+    showToast(`Search for "${v}" — full search coming soon!`);
+  }
+
+  function jumpTo(id) {
+    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  const sections = ['codes','hobbies','fish','recipes','tips'];
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.getBoundingClientRect().top + window.scrollY - 110) current = id;
+    });
+    document.querySelectorAll('nav a, .nav-mobile a').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }, { passive: true });
+</script>
+</body>
+</html>
